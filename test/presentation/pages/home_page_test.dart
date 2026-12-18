@@ -9,6 +9,7 @@ import 'package:myuang/domain/usecases/delete_transaction.dart';
 import 'package:myuang/domain/usecases/get_transactions.dart';
 import 'package:myuang/domain/usecases/update_transaction.dart';
 import 'package:myuang/main.dart';
+import 'package:myuang/presentation/pages/add_edit_transaction_page.dart';
 
 class MockTransactionRepo implements TransactionRepository {
   final List<Transaction> _list = [];
@@ -103,5 +104,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('TAMPILAN'), findsOneWidget);
     expect(find.text('PENYIMPANAN DATA'), findsOneWidget);
+  });
+
+  testWidgets('AddEditTransactionPage switches type between expense and income safely', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: AddEditTransactionPage(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Makanan'), findsOneWidget);
+
+    await tester.tap(find.text('Pemasukan'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Gaji'), findsOneWidget);
   });
 }

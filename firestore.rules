@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    match /users/{userId}/transactions/{transactionId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.id == transactionId
+        && request.resource.data.type in ['income', 'expense']
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.category is string
+        && request.resource.data.date is string
+        && request.resource.data.updatedAt is string;
+    }
+
+    match /users/{userId}/budgets/{budgetId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.id == budgetId
+        && request.resource.data.category is string
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.month is int
+        && request.resource.data.month >= 1
+        && request.resource.data.month <= 12
+        && request.resource.data.year is int
+        && request.resource.data.updatedAt is string;
+    }
+
+    match /users/{userId}/settings/{settingId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.updatedAt is string
+        && (
+          (settingId == 'theme'
+            && request.resource.data.themeMode in ['system', 'light', 'dark'])
+          || (settingId == 'reminder'
+            && request.resource.data.enabled is bool
+            && request.resource.data.hour is int
+            && request.resource.data.hour >= 0
+            && request.resource.data.hour <= 23
+            && request.resource.data.minute is int
+            && request.resource.data.minute >= 0
+            && request.resource.data.minute <= 59)
+        );
+    }
+
+    // Tolak seluruh akses ke koleksi lain secara default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "880906806131",
+    "project_id": "myuang-keuangan-2026",
+    "storage_bucket": "myuang-keuangan-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:880906806131:android:bc0e368dd896720bcc1b06",
+        "android_client_info": {
+          "package_name": "com.example.myuang"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFdCAl2RB9OyNk7HTYqNddKIsHyKE36N4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -17,7 +17,7 @@ void main() {
       db = await databaseFactory.openDatabase(
         inMemoryDatabasePath,
         options: OpenDatabaseOptions(
-          version: 1,
+          version: 2,
           onCreate: (db, version) async {
             await db.execute('''
               CREATE TABLE transactions (
@@ -26,7 +26,14 @@ void main() {
                 amount REAL NOT NULL,
                 category TEXT NOT NULL,
                 note TEXT,
-                date TEXT NOT NULL
+                date TEXT NOT NULL,
+                user_id TEXT,
+                image_path TEXT,
+                receipt_url TEXT,
+                receipt_storage_path TEXT,
+                sync_status TEXT NOT NULL DEFAULT 'pending',
+                updated_at TEXT,
+                deleted_at TEXT
               )
             ''');
           },

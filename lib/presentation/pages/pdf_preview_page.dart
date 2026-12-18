@@ -3,7 +3,9 @@ import 'package:printing/printing.dart';
 
 import '../../domain/entities/financial_statistics.dart';
 import '../services/pdf_report_service.dart';
+import '../widgets/state_views.dart';
 
+/// Halaman pratinjau dan ekspor dokumen laporan PDF untuk periode tertentu.
 class PdfPreviewPage extends StatelessWidget {
   final PeriodStatistics statistics;
 
@@ -17,7 +19,7 @@ class PdfPreviewPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           'Laporan: ${statistics.periodTitle}',
-          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
         ),
       ),
       body: PdfPreview(
@@ -28,34 +30,13 @@ class PdfPreviewPage extends StatelessWidget {
         canChangeOrientation: false,
         canChangePageFormat: false,
         canDebug: false,
-        loadingWidget: const Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              CircularProgressIndicator(),
-              SizedBox(height: 16),
-              Text('Menyiapkan dokumen PDF...'),
-            ],
-          ),
+        loadingWidget: const AppLoadingView(
+          message: 'Sebentar ya, lagi nyiapin laporan PDF kamu...',
         ),
         onError: (context, error) {
-          return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.error_outline, size: 56, color: Colors.red),
-                  const SizedBox(height: 12),
-                  const Text(
-                    'Gagal membuat dokumen PDF',
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                  ),
-                  const SizedBox(height: 8),
-                  Text('$error', textAlign: TextAlign.center),
-                ],
-              ),
-            ),
+          return AppErrorView(
+            title: 'Gagal membuat dokumen PDF',
+            message: '$error',
           );
         },
       ),

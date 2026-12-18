@@ -54,5 +54,19 @@ void main() {
       expect(updated.note, 'Update note');
       expect(updated.category, model.category);
     });
+
+    test('fromMap handles integer amount and null note safely', () {
+      final fromMapModel = TransactionModel.fromMap({
+        'id': 'tx-int',
+        'type': 'income',
+        'amount': 50000,
+        'category': 'Gaji',
+        'note': null,
+        'date': now.toIso8601String(),
+      });
+
+      expect(fromMapModel.amount, 50000.0);
+      expect(fromMapModel.note, '');
+    });
   });
 }

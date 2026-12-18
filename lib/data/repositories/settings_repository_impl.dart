@@ -5,8 +5,12 @@ import '../datasources/settings_local_data_source.dart';
 
 class SettingsRepositoryImpl implements SettingsRepository {
   final SettingsLocalDataSource localDataSource;
+  final Future<void> Function()? onLocalMutation;
 
-  SettingsRepositoryImpl({required this.localDataSource});
+  SettingsRepositoryImpl({
+    required this.localDataSource,
+    this.onLocalMutation,
+  });
 
   @override
   Future<ThemeMode> getThemeMode() async {
@@ -16,5 +20,8 @@ class SettingsRepositoryImpl implements SettingsRepository {
   @override
   Future<void> setThemeMode(ThemeMode themeMode) async {
     await localDataSource.setThemeMode(themeMode);
+    if (onLocalMutation != null) {
+      await onLocalMutation!();
+    }
   }
 }

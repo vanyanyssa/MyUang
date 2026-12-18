@@ -11,9 +11,11 @@ import 'package:myuang/presentation/bloc/transaction_state.dart';
 
 class FakeTransactionRepository implements TransactionRepository {
   final List<Transaction> _items = [];
+  bool shouldThrow = false;
 
   @override
   Future<List<Transaction>> getTransactions() async {
+    if (shouldThrow) throw Exception('DB error');
     return List.from(_items);
   }
 
@@ -114,6 +116,18 @@ void main() {
 
       expectLater(bloc.stream, emitsInOrder(expected));
       bloc.add(DeleteTransactionEvent(testTx.id));
+    });
+
+    test('LoadTransactions emits TransactionError when repository throws', () async {
+      repository.shouldThrow = true;
+
+      final expected = [
+        isA<TransactionLoading>(),
+        isA<TransactionError>().having((s) => s.message, 'message', contains('DB error')),
+      ];
+
+      expectLater(bloc.stream, emitsInOrder(expected));
+      bloc.add(LoadTransactions());
     });
   });
 }

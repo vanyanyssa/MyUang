@@ -7,6 +7,7 @@ import '../../domain/usecases/update_transaction.dart';
 import 'transaction_event.dart';
 import 'transaction_state.dart';
 
+/// BLoC utama untuk mengelola operasi CRUD transaksi dan sinkronisasi state UI.
 class TransactionBloc extends Bloc<TransactionEvent, TransactionState> {
   final GetTransactions getTransactions;
   final AddTransaction addTransaction;
@@ -35,7 +36,7 @@ class TransactionBloc extends Bloc<TransactionEvent, TransactionState> {
       final transactions = await getTransactions();
       emit(TransactionLoaded(transactions));
     } catch (e) {
-      emit(TransactionError(e.toString()));
+      emit(TransactionError('Gagal memuat transaksi: $e'));
     }
   }
 
@@ -48,7 +49,7 @@ class TransactionBloc extends Bloc<TransactionEvent, TransactionState> {
       final transactions = await getTransactions();
       emit(TransactionLoaded(transactions));
     } catch (e) {
-      emit(TransactionError(e.toString()));
+      emit(TransactionError('Gagal menambahkan transaksi: $e'));
     }
   }
 
@@ -61,7 +62,7 @@ class TransactionBloc extends Bloc<TransactionEvent, TransactionState> {
       final transactions = await getTransactions();
       emit(TransactionLoaded(transactions));
     } catch (e) {
-      emit(TransactionError(e.toString()));
+      emit(TransactionError('Gagal memperbarui transaksi: $e'));
     }
   }
 
@@ -74,7 +75,7 @@ class TransactionBloc extends Bloc<TransactionEvent, TransactionState> {
       final transactions = await getTransactions();
       emit(TransactionLoaded(transactions));
     } catch (e) {
-      emit(TransactionError(e.toString()));
+      emit(TransactionError('Gagal menghapus transaksi: $e'));
     }
   }
 }

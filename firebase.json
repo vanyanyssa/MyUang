@@ -1,0 +1,28 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "myuang-keuangan-2026",
+          "appId": "1:880906806131:android:bc0e368dd896720bcc1b06",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "myuang-keuangan-2026",
+          "configurations": {
+            "android": "1:880906806131:android:bc0e368dd896720bcc1b06",
+            "web": "1:880906806131:web:2086b0bc95c93c47cc1b06"
+          }
+        }
+      }
+    }
+  }
+}
